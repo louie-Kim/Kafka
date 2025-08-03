@@ -1,0 +1,42 @@
+npm init -y : 
+
+package name: (payment-service)
+version: (1.0.0)                                                                                                        
+description:                                                                                                            
+entry point: (index.js)                                                                                                 
+test command:                                                                                                           
+git repository:                                                                                                         
+keywords:                                                                                                               
+author:                                                                                                                 
+license: (ISC)                                                                                                          
+About to write to D:\vsCodeWorkSpace\Microservices and Kafka with an E-commerce\services\payment-service\package.json:
+
+{
+  "name": "payment-service",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "description": ""
+}
+
+
+Is this OK? (yes)
+
+이런 설정 선택하지 않아도 되는 기본 package.json 만듬.
+
+
+"type" : "module" -> 모듈 임포트 익스포트  import, export 사용가능
+
+
+
+---------------------------------------------------------------------------------------
+
+
+[payment-service] ---> [Kafka Broker (localhost:9094)] ---> [analytic-service]
+    Producer                     Broker                          Consumer
+
+
