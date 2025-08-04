@@ -40,3 +40,51 @@ Is this OK? (yes)
     Producer                     Broker                          Consumer
 
 
+
+
+
+
+
+      :KAFKA_ENABLE_KRAFT: "yes"     
+      # kafka  유니크 아이디
+      :KAFKA_CFG_NODE_ID:1
+      # broker 역할과 컨트롤러 역할을 모두 수행
+      :KAFKA_CFG_PROCESS_ROLES:broker,controller
+      # how kakfa listen incoming connections
+      :KAFKA_CFG_LISTENERS:PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://0.0.0.0:9094
+      # address advertise to client , other brokers ( broker들 끼리 통신할 때 사용하는 주소 )
+      :KAFKA_CFG_ADVERTISED_LISTENERS:PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      # define each voters to decide leader
+      :KAFKA_CFG_CONTROLLER_QUORUM_VOTERS:1@kafka-broker-1:9093,2@kafka-broker-2:9093,3@kafka-broker-3:9093
+      # security protocal , PLAINTEXT : communication between brokers and clients no encryptied
+      :KAFKA_CFG_LISTENER_SECURITY_PROTOCOL_MAP:CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      # for controller communication , we use this name
+      :KAFKA_CFG_CONTROLLER_LISTENER_NAMES:CONTROLLER
+      # for broker listener name, we use this name: PLAINTEXT
+      :KAFKA_CFG_INTER_BROKER_LISTENER_NAME:PLAINTEXT
+      # KRAFT 클러스터 ID : 'we are part of the same cluster'
+      :KAFKA_KRAFT_CLUSTER_ID: 7Dvn0OLMQo-bg4qmCmflVg
+      :ALLOW_PLAINTEXT_LISTENER:yes
+
+
+      docker compose up -d : 브로커 생성 ( 로그기록 안보이게 )
+
+
+      ------------------------------------------------------------------
+
+      kafka-ui:
+
+      topic: ** -successful
+      partitions : 3 , Replication Factor : 3
+
+
+      -> Partition ID 3개 생성 -> 각 파티션당 누가 리더 broker인지 확인 3,1,2  1,2,3  2,3,1
+
+
+
+
+
+
+
+
+  

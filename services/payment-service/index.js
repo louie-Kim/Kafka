@@ -11,14 +11,13 @@ app.use(
   })
 );
 
- // JSON 데이터 -> 자바스크립트 객체로 변환해 req.body에 넣어줍니다.
 app.use(express.json());
 
 const kafka = new Kafka({
   clientId: "payment-service",
-  brokers: ["localhost:9094"], // ← 이게 브로커 주소!
+ brokers:  ["localhost:9094", "localhost:9095", "localhost:9096"], // ← 이게 브로커 주소! 총 3개의 브로커
 });
-
+// Create a producer instance
 const producer = kafka.producer();
 
 const connectToKafka = async () => {
@@ -37,7 +36,7 @@ app.post("/payment-service", async (req, res) => {
 
   // TODO:PAYMENT
 
-  // // KAFKA - send message to payment-successful topic
+  // KAFKA - send message to payment-successful topic
   await producer.send({
     topic: "payment-successful",
     messages: [{ value: JSON.stringify({ userId, cart }) }], // 1. json string으로 변환
@@ -48,6 +47,7 @@ app.post("/payment-service", async (req, res) => {
   }, 3000);
 });
 
+// error handler
 app.use((err, req, res, next) => {
   res.status(err.status || 500).send(err.message);
 });
